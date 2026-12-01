@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexandre Montrieux · Go-to-Market & Customer Success</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#03043b;--navy2:#0a0d52;--green:#16b47e;--green2:#0f9a6b;--gsoft:#e3f4ec;--bg:#fdf6ee;--card:#fff;--head:#03043b;--ink:#3b3f63;--mute:#6c708f;--line:#e6e2da;--seg:#e5e7eb;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-family:Arimo,Arial,Helvetica,sans-serif;color:var(--head);font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em,h3 em{color:var(--green);font-style:normal}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 0;transition:padding .25s}
+.navin{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 40px;border-radius:999px;background:#fff;color:var(--head);box-shadow:0 14px 34px -16px rgba(3,4,59,.28);transition:box-shadow .25s;max-width:1220px;margin:0 auto}
+.nav.sc .navin{box-shadow:0 14px 34px -14px rgba(3,4,59,.38)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Arimo,Arial,sans-serif;font-weight:700;line-height:1;font-size:20px}
+.am{width:38px;height:38px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center;font-size:14px;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px transparent}.am{border-color:var(--green);color:inherit}
+.brand .bw span{display:block}
+.brand .bw span+span{color:var(--green)}
+.links{display:flex;gap:8px;align-items:center;font-family:Arimo,Arial,sans-serif;font-weight:700;font-size:15px}
+.links a{padding:6px 12px;border:1px solid transparent;border-radius:8px}
+.links a:hover,.links a.on{border-color:var(--green)}
+.navr{display:flex;align-items:center;gap:14px}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;font:inherit;font-family:Arimo,Arial,sans-serif;font-weight:700;font-size:14px;color:inherit;opacity:.55;cursor:pointer;padding:6px 6px}
+.lang button[aria-pressed=true]{opacity:1;color:var(--green)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:8px;padding:13px 24px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;background:var(--navy);color:#fff;transition:transform .15s,background .15s;white-space:nowrap;font-family:Inter,sans-serif}
+.btn:hover{transform:translateY(-1px)}
+.btn.gr{background:var(--green);color:#fff}
+.btn.gr:hover{background:var(--green2)}
+.btn.ol{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.ol:hover{border-color:var(--green)}
+.btn.lt{background:var(--card);color:var(--head);border-color:var(--line)}
+
+.btn svg{width:16px;height:16px}
+/* hero */
+.hero{background:radial-gradient(900px 500px at 15% 10%,#0d1166 0%,transparent 65%),radial-gradient(700px 500px at 95% 90%,#071a4f 0%,transparent 60%),var(--navy);color:#fff;padding:150px 0 90px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+.wink{display:inline-block;font-size:14px;color:#c9cbe8;margin:0 0 22px;padding:8px 16px;border-radius:999px;border:1px dashed rgba(255,255,255,.28)}
+.wink a{color:var(--green);font-weight:600}
+.kick{font-size:12px;letter-spacing:.16em;font-weight:600;color:var(--green);margin-bottom:18px}
+.hero h1{color:#fff;font-size:clamp(40px,5.2vw,66px);line-height:1.08;margin:0}
+.tag{color:#fff;font-size:20px;margin:22px 0 12px;font-family:Arimo,Arial,sans-serif}
+.tag em{color:var(--green);font-style:normal}
+.sub{font-size:17px;color:#d4d6ee;line-height:1.75;margin:0;max-width:600px}
+.cta{display:flex;gap:12px;margin:32px 0 0;flex-wrap:wrap}
+/* monitor */
+.mon{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;backdrop-filter:blur(6px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.mh{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;color:#aeb1d6;font-weight:600;margin-bottom:16px}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--green)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(22,180,126,.6)}70%{box-shadow:0 0 0 9px rgba(22,180,126,0)}100%{box-shadow:0 0 0 0 rgba(22,180,126,0)}}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.who img{width:56px;height:56px;border-radius:14px;object-fit:cover;border:2px solid var(--green)}
+.who b{display:block;font-size:16px;color:#fff}
+.who span{font-size:13px;color:#aeb1d6}
+.ecg{height:54px;width:100%;display:block;margin:4px 0 12px}
+.ecg path{stroke:var(--green);stroke-width:2;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:e 3.2s linear infinite}
+@keyframes e{to{stroke-dashoffset:0}}
+.vit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.vit div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
+.vit b{display:block;font-family:Arimo,Arial,sans-serif;font-size:24px;color:#fff;font-weight:400;line-height:1.1}
+.vit b em{color:var(--green);font-style:normal}
+.vit span{font-size:12px;color:#aeb1d6}
+.rec{background:#fff;color:var(--navy);border-radius:14px;padding:14px 16px}
+.rec small{display:block;font-size:11px;letter-spacing:.14em;color:var(--green2);font-weight:700;margin-bottom:4px}
+.rec .rt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rec .rt b{font-size:15px}
+.rec .ok{background:var(--green);color:#fff;border-radius:8px;font-size:12px;padding:6px 12px;font-weight:600;white-space:nowrap}
+.rec ul{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #eceef4;list-style:none;font-size:12.5px;color:#4a4e72}
+.rec li{display:flex;gap:8px;margin-bottom:3px}
+.rec li:before{content:"↳";color:var(--green)}
+/* trust */
+.trust{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:34px 0 6px}
+.trust span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px}
+.trust span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.strip{text-align:center;font-size:13px;color:var(--mute);padding:6px 0 0}
+/* sections */
+section{padding:96px 0}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(32px,4vw,46px);line-height:1.12;margin:0 0 14px}
+.lead{font-size:16.5px;color:var(--ink);max-width:700px;margin:0}
+.center{text-align:center}.center .lead{margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.feat:hover{box-shadow:0 22px 40px -28px rgba(3,4,59,.35);transform:translateY(-2px)}
+.fi{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gsoft);margin-bottom:20px;color:var(--green)}
+.fi svg{width:22px;height:22px}
+.feat .t{font-size:11.5px;letter-spacing:.14em;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.feat h3{font-size:22px;margin:0 0 10px;line-height:1.25}
+.feat p{margin:0;font-size:15px;color:var(--ink)}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.detail>div{overflow:hidden}
+.open .detail{grid-template-rows:1fr}
+.detail p{margin-top:14px!important;padding-top:14px;border-top:1px solid var(--line)}
+.src{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.src span{font-size:11.5px;background:var(--gsoft);color:var(--green2);border-radius:999px;padding:3px 10px;font-weight:600}
+
+.tog{margin-top:auto;align-self:flex-start;padding-top:18px;background:none;border:0;font:inherit;font-size:14px;color:var(--green);font-weight:600;cursor:pointer}
+.hint{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
+/* stats band */
+.band{background:var(--navy);color:#fff;padding:64px 0}
+
+.band .eyebrow{text-align:center}
+.band .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px;text-align:center}
+.band b{display:block;font-family:Arimo,Arial,sans-serif;font-weight:400;font-size:60px;line-height:1;color:#fff}
+.band b em{color:var(--green);font-style:normal}
+.band span{display:block;margin:10px auto 0;font-size:15px;color:#c9cbe8;max-width:30ch}
+/* experience */
+.seg{display:inline-flex;gap:4px;background:var(--seg);border-radius:14px;padding:6px;margin:34px 0 28px;flex-wrap:wrap;justify-content:center}
+.seg button{border:0;background:none;font:inherit;font-size:15px;color:var(--head);padding:10px 26px;border-radius:10px;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--card);box-shadow:0 2px 8px -4px rgba(3,4,59,.25)}
+
+.gwin{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;margin-bottom:22px}
+.gbody{display:grid;grid-template-columns:330px 1fr}
+.gside{padding:34px 30px;background:var(--navy);color:#d4d6ee}
+.gside h3{font-size:30px;margin:0 0 6px;color:#fff}
+.gside .rm{font-size:13.5px;color:var(--green);font-weight:600;margin-bottom:16px}
+.gside p{margin:0;font-size:14.5px}
+.glist{padding:14px 34px}
+.gi{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30px 1fr;gap:12px}
+.gi:last-child{border-bottom:0}
+.gi .ck{width:24px;height:24px;border-radius:50%;background:var(--gsoft);color:var(--green);display:grid;place-items:center;font-size:12px;margin-top:2px;font-weight:700}
+.gi h4{margin:0 0 3px;color:var(--head);font-size:16px;font-weight:600;font-family:Inter,sans-serif}
+.gi p{margin:0;font-size:14.5px;color:var(--ink)}
+/* ai */
+.ai{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.aic{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;display:flex;flex-direction:column}
+.badge{align-self:flex-start;font-size:11px;font-weight:700;border-radius:999px;padding:4px 11px;background:var(--gsoft);color:var(--green2);margin-bottom:16px}
+
+.badge.o{background:#fff1dd;color:#a8650f}
+.aic h3{font-size:20px;margin:0 0 8px;line-height:1.25}
+.aic p{margin:0;font-size:14.5px;color:var(--ink)}
+/* healthcare */
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sp .ill{height:120px;display:grid;place-items:center;font-family:Arimo,Arial,sans-serif;font-size:48px;color:#fff;background:linear-gradient(135deg,var(--navy),#0d1a78 60%,var(--green))}
+.sp:nth-child(2) .ill{background:linear-gradient(135deg,#0d1a78,var(--green))}
+.sp:nth-child(3) .ill{background:linear-gradient(135deg,var(--green),#0d1a78 70%,var(--navy))}
+.sp .in{padding:24px 26px 28px}
+.sp h3{font-size:21px;margin:0 0 8px}
+.sp p{margin:0;font-size:14.5px;color:var(--ink)}
+.sub2{margin-top:52px;font-size:12px;letter-spacing:.2em;color:var(--green);font-weight:700;text-transform:uppercase}
+.net{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.net div{display:flex;gap:14px;align-items:flex-start}
+.net .ic{width:44px;height:44px;flex:none;border-radius:50%;background:var(--gsoft);color:var(--green);display:grid;place-items:center}
+.net .ic svg{width:20px;height:20px}
+.net b{color:var(--head);display:block;margin-bottom:2px;font-family:Arimo,Arial,sans-serif;font-weight:400;font-size:18px}
+.net span{font-size:14px;color:var(--ink)}
+/* how */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chips button{border:1px solid var(--green);background:transparent;border-radius:8px;padding:9px 16px;font:inherit;font-size:14.5px;color:var(--head);cursor:pointer;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--green);color:#fff}
+.quote{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:28px 32px;font-family:Arimo,Arial,sans-serif;font-size:21px;line-height:1.5;color:var(--head);min-height:120px}
+.quote small{display:block;font-family:Inter,sans-serif;font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.allhow{display:none}
+/* edu */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.educ{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+.yr{font-size:12.5px;color:var(--green);font-weight:700;margin-bottom:10px}
+.educ h3{font-size:20px;margin:0 0 8px;line-height:1.3}
+.educ p{margin:0;font-size:14.5px;color:var(--ink)}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.langs span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--head);font-weight:500}
+.langs em{color:var(--mute);font-style:normal;font-weight:400}
+/* contact */
+.chero{background:radial-gradient(900px 400px at 50% 0%,#0d1166,transparent 70%),var(--navy);color:#fff;text-align:center;padding:80px 0 70px}
+.chero h2{color:#fff;font-size:clamp(38px,5vw,60px);margin:0 0 14px}
+.chero p{color:#d4d6ee;margin:0 auto;max-width:640px;font-size:17px}
+.cbody{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:70px;padding-bottom:90px}
+.cbody h3{font-size:clamp(28px,3.4vw,38px);margin:0 0 14px}
+.cbody .lead{margin-bottom:28px}
+.crow{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.crow .ic{width:48px;height:48px;flex:none;border-radius:50%;background:var(--gsoft);color:var(--green);display:grid;place-items:center}
+.crow .ic svg{width:20px;height:20px}
+.crow b{display:block;color:var(--head);font-family:Arimo,Arial,sans-serif;font-weight:400;font-size:18px}
+.crow a,.crow span{color:var(--ink);font-size:15px}
+.crow a:hover{color:var(--green)}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+.pcard img{width:150px;height:190px;object-fit:cover;border-radius:12px;display:block}
+.pcard b{display:block;color:var(--head);font-family:Arimo,Arial,sans-serif;font-weight:400;font-size:22px}
+.pcard .r{color:var(--green);font-size:13.5px;font-weight:600;margin-bottom:10px}
+.pcard p{margin:0 0 16px;font-size:14.5px}
+.pcard .btn{width:100%}
+/* footer */
+footer{background:var(--navy);color:#c9cbe8;padding:56px 0 30px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+footer .brand{color:#fff;margin-bottom:16px}
+footer h5{margin:0 0 14px;font-size:14px;color:#fff;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:9px}
+footer li a:hover{color:var(--green)}
+.fnote{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#9a9dc0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:1180px){.links{display:none}}
+@media (max-width:980px){
+ .hgrid{grid-template-columns:1fr}.mon{max-width:520px}
+ .grid{grid-template-columns:1fr 1fr}
+ .ai{grid-template-columns:1fr 1fr}.spec,.edu,.net{grid-template-columns:1fr}
+ .gbody{grid-template-columns:1fr}
+ .cbody{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+ .wrap{padding:0 20px}.navin{padding:0 18px}.brand .bw{display:none}
+ .grid,.ai,.band .row,.vit{grid-template-columns:1fr 1fr}.grid,.ai,.band .row{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}.pcard{grid-template-columns:1fr}.pcard img{width:100%;height:260px}
+ section{padding:70px 0}.hero{padding-top:120px}
+ .seg button{padding:9px 14px;font-size:14px}
+}
+@media print{
+  .nav,.tog,.chips,.quote,.hint,.seg,.wink,.cta,.mon .rec .ok,.pcard .btn{display:none!important}
+ .hero{padding:30px 0}
+ .allhow{display:block}
+ .detail{grid-template-rows:1fr}
+ section{padding:24px 0}
+ .grid{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.feat{padding:16px}
+ .feat h3{font-size:17px}.feat p,.detail p{font-size:12px}
+ .gi{padding:8px 0}.gside{padding:18px}
+ .ai{gap:10px;margin-top:20px}.spec{margin-top:20px}.sp .ill{height:50px;font-size:24px}
+ h2{font-size:26px}.band b{font-size:36px}.band{padding:24px 0}
+ .feat,.aic,.sp,.educ,.gwin,.pcard{break-inside:avoid}
+ .chero{padding:30px 0}.cbody{padding-top:24px;padding-bottom:24px}
+ body{background:#fff}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ecg path,.live i{animation:none!important;stroke-dashoffset:0!important}
+}
+@media (prefers-reduced-motion:reduce){.ecg path,.live i{animation:none;stroke-dashoffset:0}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="navin">
+ <a class="brand" href="#top" aria-label="Alexandre Montrieux"><span class="am">AM</span><span class="bw"><span>alexandre</span><span>montrieux</span></span></a>
+ <nav class="links" id="links" aria-label="Sections"></nav>
+ <div class="navr">
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="nl">NL</button></div>
+ </div>
+</div></header>
+<main id="app"></main>
+<footer id="footer"></footer>
+<script>
+var PHOTO="data:image/jpeg;base64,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8888888888888888888888888888888888888888888888883D5D60888888888888888884ghSn/cy88888888888888888ziPQY7psa8888888888888884No+HZPvD7X88888888888888sv2WT5g7cD3888888888888888n/wB+iCAuOPPPPPPPPPPPPPPPPLudT0NHYz/PPPPPPPPPPPPPPPPL36yYKS/PPPPPPPPPPPPPPPPPDC607cNfPPPPPPPPPPPPPPPPPPNkLf8A9LzzzzzzzzzzzzzzzzzKxb0tfOlXzzzzzzzzzzzzzz7DGFDrNXwzqKz7zzzzzzzzzyaX/dmLeyRQKMnczTzzzzzzzziHnaQADQEzrI3j9Pxfzzzzzzzr4ddOzBw5hDyI3eOvzzzzzzzy747Mfhi5ZoSyLrRJT7zzzzzzzhr1QELr5z4pAqC2TBDzzzzzzzaSQdbL5bQzAKilVpoHzzzzzzwQzydEx/p5ZJD8FN0CdzzzzzzzBDLCG/3En9WNhCTPSz3zzzzzyjYYrJ3+xYYpc8sBWRhfzzzzzyRg5ZyWS/EzQvHqXxzZfzzzzzyjTL/1e3oKgZAJg5DoBbzz/8QAJxEBAAICAgIBAwQDAAAAAAAAAQARITEQQTBAUWGRsSBQcaGB0fD/2gAIAQMBAT8Q/fAXBBJe8zPuZ71HitlRGVRXDKj3B9I0E7Oo4idKUTVZpW5Yyy0AejQHtAr5JivRHJuFoiyGxR7ZdYiU0+gITslxIwoSjXEQFi6jVBphqWBiO/QYEii7jAFNk3vMzEI2EtoalEsN/iOvR1EDoT8RD6EAdpWAwKG6DGrK9RV36TFsjBBkguDMCiA+/wDudA/wZ/7+Y7l2Xr0xpjAHcPUA5jkkRUjVr6vbuIAfWdInyiqvUOQ64cP0g1uVNmglmdQ9A/Cb3LqXUsSlGYP9cAcVo+OLl/EPl5FqLc7muSDDS11L4OSFseJ5fFfJ4dJVcHhJXAeMcOPEzKPjZpjvxmCvKO478NQL578bqo+CoLYawxYQUgHh8ic1zUqBHoeBxOjB3NO1T93k8ZVWbDloYhSTKJKvXIQ1vZTDrv8AM6IYbbHOBsPLQfKIHJAIGoaWmogCzLqRSXLWHGMBlVFQil/H6DHicNhBKVQYYDuCIZixzA/uXtGlDDFV9eL/xAAiEQEAAgIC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";
+var MAIL="alexandre.montrieux@gmail.com", TEL="+32 471 423 752", LI="https://www.linkedin.com/in/alexandre-montrieux";
+var ICO={
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 016 4.8"/>',
+ pulse:'<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>',
+ loop:'<path d="M4 12a8 8 0 0114-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 01-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+ msg:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',
+ pin:'<path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ phone:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v3a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/>',
+ li:'<rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="4.5" r="2"/><path d="M11 21V9h4v2a4 4 0 017 3v7h-4v-6a2 2 0 00-4 0v6z"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ send:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>'
+};
+function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>'}
+var C={
+en:{
+ title:"Alexandre Montrieux · Go-to-Market & Customer Success",
+ nav:["The fit","Experience","In practice","Healthcare","How I work","Contact"],
+ wink:"Does this layout look familiar? It's inspired by",
+ kick:"SPONTANEOUS APPLICATION · GO-TO-MARKET & CUSTOMER SUCCESS AT POINTCARÉ",
+ h1:"Helping hospitals say <em>yes</em> to OnTarget.",
+ tag:"Critical thinking, applied to <em>go-to-market</em>.",
+ sub:"I led go-to-market at Scribewave, a Belgian AI transcription startup, for six months, alongside three years of data & AI consulting at AE. Since 2026 I have also been studying healthcare management. I would like to help PointCaré bring OnTarget to more operating rooms and intensive care units, from the first conversation with a hospital to a team that uses it every day.",
+ cta:"Let's talk", cta2:"See the fit",
+ mon:{h:"CANDIDATE MONITOR",live:"LIVE",role:"Go-to-Market · Customer Success",vit:[["6","months leading GTM"],["3+","years data & AI"],["60","people, hive mgmt"],["2026","healthcare master"]],rech:"RECOMMENDATION",rec:"A 30-minute intro call",ok:"Approve",why:["Has sold AI to people who first had to trust it","Data background, at ease with technical teams","Learning how hospitals work, via a master at KU Leuven"]},
+ trust:["Scribewave","AE","KU Leuven","Vlerick Business School"],
+ strip:"Brussels · Dutch native · English fluent · French in progress",
+ fit:{eye:"The fit", h:"What the role would ask, and where I have <em>done it</em>.", lead:"There is no open vacancy, so I made my own list of what a go-to-market and customer success role at PointCaré would need. Each card puts my experience behind one of those needs.", hint:"Open a card to see the evidence behind it.", show:"Show the evidence", hide:"Hide",
+  cards:[
+  {i:"spark",tag:"Early-stage go-to-market",h:"Building the engine from scratch",p:"At Scribewave I led go-to-market for an AI product for six months, with no playbook to start from.",d:"I did the prospecting, cold outreach, demos and follow-up myself, and kept calling and emailing until I reached the person who owned the problem. I also built the automation behind it, with ICP-driven prospecting, email drafting and follow-up, all linked to the CRM. PointCaré aims to bring OnTarget to the international market by 2028. I would like to help build that engine step by step, starting now.",s:["Scribewave"]},
+  {i:"eye",tag:"Explainable AI",h:"Explaining AI so it earns trust",p:"I did presales at AE and demos at Scribewave. In both cases the buyer had to trust the technology first.",d:"At AE I led the set-up of a new data & AI strategy offering and pitched it to prospects and internal stakeholders, adjusting the message based on their reactions. It is now sold across multiple engagements. I spoke on AE's podcast about Responsible AI and work in compliance-heavy settings such as AG Insurance. OnTarget shows the reasoning behind every recommendation in plain language. Telling clinicians and hospital boards why that matters is a story I would enjoy. MDR is new to me and something I would still have to learn.",s:["AE","AE podcast","AG Insurance"]},
+  {i:"users",tag:"Hospital stakeholders",h:"Finding my way to the right people",p:"In a hospital, the doctor who wants a tool, the IT team that connects it and the board that pays for it are different people.",d:"At Scribewave I learned to find the person who owns the problem and get a demo in their calendar. At AE I work between business and IT teams: I turn needs into clear requirements and manage the stakeholders on both sides. My master at KU Leuven teaches me how hospitals are organised and financed. I have not sold into healthcare yet and would like to learn that in the field, next to your team.",s:["Scribewave","AE","KU Leuven"]},
+  {i:"pulse",tag:"Data & technology",h:"At ease with data and the people who build on it",p:"My background is data. I can follow your engineers and translate for a hospital's IT team.",d:"I majored in Data Science at KU Leuven, did a master in Business Analytics & AI at Vlerick and have three years of data & AI consulting behind me, including data governance assessments and a data platform for Hospital Logistics. That helps me understand OnTarget well enough to explain it, and to bring the right technical questions back to your team.",s:["KU Leuven","Vlerick","Hospital Logistics"]},
+  {i:"loop",tag:"Pilots & success",h:"From a first pilot to daily use",p:"A pilot only counts when the team keeps using the tool on a busy shift. I like being close to the client while that happens.",d:"At Scribewave I checked in with customers and followed up on their satisfaction. In my client engagements I put a lot of weight on a personal connection, because it builds openness and trust. In a hospital that means staying close to the doctors and nurses during the first weeks, noticing early when something does not fit their workflow, and making sure the people who started the pilot can show what it brought.",s:["Scribewave","AE"]},
+  {i:"msg",tag:"Feedback loop",h:"Bringing what clinicians say back to the team",p:"I regularly sparred with Scribewave's founder about how the market reacted and what that meant for us.",d:"We discussed which messages worked and where new opportunities were showing up. I learned to finish the operational work and still make time to improve the go-to-market engine. PointCaré started with an anaesthesiologist who saw the problem in the operating room himself. Keeping that closeness to clinicians as you grow is something I would want to help protect.",s:["Scribewave"]}
+ ]},
+ statsh:"In numbers",
+ stats:[["6","months leading go-to-market at an AI transcription startup"],["3+","years of data & AI consulting at AE"],["60","people in AE's Data & AI hive, which I help manage"]],
+ exp:{eye:"Experience", h:"Where I <em>learned</em> it.", lead:"Pick a chapter.",
+  tabs:[
+  {t:"Scribewave",h:"Scribewave",role:"Go-to-Market Lead (freelance) · Dec 2025 to May 2026",intro:"Belgian AI transcription startup. Six months leading go-to-market, alongside my job at AE.",items:[
+   ["Built an AI-first GTM engine","Automated ICP-driven prospecting, drafting and following up on emails, and integrated the communication flow with our CRM system."],
+   ["Presentations and demos","Presented and demoed the product to individual prospects and to groups of prospects."],
+   ["Cold outreach to the right stakeholder","Cold-emailed and called companies to reach the person inside the organisation who owned the problem."],
+   ["Customer follow-up","Set up demos, sent reminders and checked in with customers on how satisfied they were."],
+   ["Strategic sparring with the founder","Regular sessions on how the market was reacting to certain messages, what this could imply for Scribewave and where opportunities might be."],
+   ["What it did for me","I found this agile and hands-on way of working very interesting and energising. It is the main reason I am reaching out to a young company like PointCaré."]]},
+  {t:"AE · presales & clients",h:"AE",role:"Consultant Data & AI · Sep 2023 to now",intro:"Belgian data & AI consultancy. Strategy and analysis roles for clients, with a growing share of presales and client contact.",items:[
+   ["A new client offering, from idea to sold","Led the set-up of AE's data & AI strategy offering. I pitched it to prospects and to internal stakeholders to test and adjust the message. It is now successfully sold across multiple engagements."],
+   ["Roundtable for 20 high-priority prospects","Co-organised a roundtable event on developing and executing an AI strategy within an organisation."],
+   ["Company podcast on Responsible AI","Took part in AE's company podcast, on the topic of Responsible AI."],
+   ["Connecting personally with clients","In every engagement I put a lot of emphasis on connecting personally with the client. It builds openness and credibility."],
+   ["Client engagements","AI analyst, AI strategist, data governance assessor and process analyst for clients including AG Insurance, INEOS, Jan De Nul, D'Ieteren, COPRO and Hospital Logistics."]]},
+  {t:"AE · hive management",h:"AE Data & AI hive",role:"Learning & Development and Bench Manager · management team · Sep 2025 to now",intro:"More than a year in active management of a branch of 60 people, where I coordinate knowledge innovation and manage bench capacity.",items:[
+   ["Working across levels of strategy","Taking strategic direction from higher management and translating it for my own team."],
+   ["Weighing the human impact","Evaluating what a new initiative or strategic decision means for the people involved, and adjusting the communication accordingly."],
+   ["Clear expectations, regular feedback","Communicating expectations to peers, and giving and receiving feedback on a recurring basis."],
+   ["Jumping in","Showing flexibility and stepping in when colleagues need help."]]},
+  {t:"AFC",h:"Academics For Companies",role:"Board member, Technology Manager, Quality Supervisor · 2020 to 2025",intro:"A student-led organisation with a six-figure revenue that connects academia and business.",items:[
+   ["Board of Directors","Three years on the board of the organisation."],
+   ["Technology team","Led the technology team, covering data, GDPR and process optimisation."],
+   ["Quality system","Implemented an ISO-based quality system."]]}
+ ]},
+ ai:{eye:"In practice", h:"I run my own work <em>on AI</em>.", lead:"Personal projects I build to solve my own problems. I am pragmatic and reach for AI first, and these projects show how.",
+  live:"Built", wip:"In progress", more:"More", less:"Less",
+  cards:[
+  {h:"Apartment search app",p:"Scrapes real-estate websites three times a day and sends me alerts by email.",d:"I built it for my own apartment search, so I no longer have to check the websites myself.",w:0},
+  {h:"Dummy hospital data warehouse",p:"A practice hospital data warehouse to learn healthcare terminology while advancing my technical skills.",d:"By modelling the data I learn how a hospital describes its patients, stays and care activities.",w:1},
+  {h:"Meeting brain",p:"Consolidates and improves the context from all my meeting notes.",d:"Meetings get transcribed, cleaned and filed into a searchable knowledge base. Decisions and action points stay retrievable weeks later.",w:0},
+  {h:"Productivity hub",p:"Collects actions from my meeting notes and other sources on one kanban board, and picks some of them up by itself.",d:"The hub retrieves actions, consolidates them and starts on the ones it can do automatically, such as creating presentations or drafting messages.",w:0}
+ ]},
+ hc:{eye:"Healthcare", h:"Getting <em>close</em> to care.", lead:"Healthcare has interested me for years, but I wanted to build sector-agnostic skills first. Selling into healthcare is new for me, so I am now learning the sector in several ways.",
+  why:[["M","Master in healthcare management","Master in Management and Policy in Healthcare at KU Leuven, started in 2026 alongside my job. I want to understand how care is organised, financed and governed."],
+   ["D","A doctor at home","My partner is a doctor. Our conversations about the operational reality in care are what started this pivot."],
+   ["H","Hospital Logistics","My first engagement in a care context: a new data platform and reporting environment for a healthcare logistics provider."]],
+  neth:"Where you can find me",
+  net:[["star","Vlerick Alumni Clubs","Currently in conversation to join the steering committee of the Vlerick Healthcare Club."],["pin","Wintercircus events","Tech and startup events in Ghent, in the building you work from."],["pulse","Bits in Bio","Community for people who build software in biotech."]]},
+ how:{eye:"How I work", h:"What it is like to <em>work with me</em>.", lead:"Pick a trait.",
+  chips:[
+   ["Critical mindset","I question messages, numbers and my own assumptions. The sparring sessions with Scribewave's founder were good practice for that."],
+   ["Ownership","At Scribewave I took go-to-market from start to finish: the calls, the demos, the follow-up and the automation behind it."],
+   ["Pragmatic","I start with the simplest thing that works and improve it once people use it."],
+   ["Close to people","In my client engagements I put a lot of emphasis on connecting personally with the client, because that builds openness and credibility. That is a big part of why customer success appeals to me."],
+   ["Team player","I work best in a team. When a colleague needs help, I jump in."],
+   ["Positive mindset","Cold outreach means a lot of emails and calls that go unanswered. I stay positive and keep going."],
+   ["Strong communication","I have co-hosted a roundtable, spoken on a podcast, given demos to groups of prospects and pitched to management. I adapt the message to who is in the room."],
+   ["Takes direct feedback","I prefer direct feedback and I use it. In my management role I give and receive feedback on a recurring basis."]]},
+ edu:{eye:"Education & languages", h:"Background.",
+  items:[["2026 to 2028 · ongoing","Master in Management and Policy in Healthcare","KU Leuven, alongside my job."],["2022 to 2023","Master in Business Analytics & AI","Vlerick Business School."],["2017 to 2022","Master & Bachelor in Business Engineering","KU Leuven. Major Data Science, minor People & Organisations."]],
+  langs:[["Dutch","native"],["English","fluent"],["French","basic, actively improving"]]},
+ con:{h1:"Get in <em>Touch</em>", p:"I know there is no open vacancy. I would still be glad to have a short conversation about where I could help PointCaré grow.", h:"Let's start a <em>conversation</em>", lead:"A 30-minute call is enough to see whether there is a fit.", loc:"Location", locv:"Brussels, Belgium", mail:"Email", phone:"Phone", li:"LinkedIn", role:"Go-to-Market · Customer Success", pp:"Happy to come by the Wintercircus for a coffee.", send:"Send a message"},
+ f:{menu:"Menu",contact:"Contact",aboutp:"A spontaneous application for a go-to-market or customer success role at PointCaré.",foot:"December 2026 · A personal application page, not affiliated with PointCaré. Made by a human, augmented with AI."}
+},
+nl:{
+ title:"Alexandre Montrieux · Go-to-Market & Customer Success",
+ nav:["De match","Ervaring","In de praktijk","Zorg","Hoe ik werk","Contact"],
+ wink:"Komt deze layout je bekend voor? Ze is geïnspireerd op",
+ kick:"SPONTANE SOLLICITATIE · GO-TO-MARKET & CUSTOMER SUCCESS BIJ POINTCARÉ",
+ h1:"Ziekenhuizen helpen <em>ja</em> zeggen tegen OnTarget.",
+ tag:"Kritisch denken, toegepast op <em>go-to-market</em>.",
+ sub:"Ik leidde zes maanden de go-to-market van Scribewave, een Belgische AI-startup in transcriptie, naast drie jaar data- & AI-consulting bij AE. Sinds 2026 studeer ik ook zorgmanagement. Ik wil PointCaré helpen om OnTarget naar meer operatiekwartieren en intensieve zorgafdelingen te brengen, van het eerste gesprek met een ziekenhuis tot een team dat er elke dag mee werkt.",
+ cta:"Laten we praten", cta2:"Bekijk de match",
+ mon:{h:"KANDIDATENMONITOR",live:"LIVE",role:"Go-to-Market · Customer Success",vit:[["6","maanden GTM geleid"],["3+","jaar data & AI"],["60","mensen, hive-mgmt"],["2026","master zorg"]],rech:"AANBEVELING",rec:"Een kennismaking van 30 minuten",ok:"Goedkeuren",why:["Verkocht AI aan mensen die er eerst op moesten vertrouwen","Achtergrond in data, vlot met technische teams","Leert hoe ziekenhuizen werken, via een master aan de KU Leuven"]},
+ trust:["Scribewave","AE","KU Leuven","Vlerick Business School"],
+ strip:"Brussel · Nederlands moedertaal · Engels vlot · Frans in opbouw",
+ fit:{eye:"De match", h:"Wat de rol zou vragen, en waar ik het <em>al deed</em>.", lead:"Er staat geen vacature open, dus maakte ik zelf een lijstje van wat een go-to-market- en customer-successrol bij PointCaré nodig heeft. Elke kaart zet mijn ervaring achter een van die noden.", hint:"Open een kaart voor de onderbouwing.", show:"Toon de onderbouwing", hide:"Verberg",
+  cards:[
+  {i:"spark",tag:"Go-to-market in een vroege fase",h:"De engine van nul opbouwen",p:"Bij Scribewave leidde ik zes maanden de go-to-market van een AI-product, zonder draaiboek om van te vertrekken.",d:"Prospectie, cold outreach, demo's en opvolging deed ik zelf, en ik bleef bellen en mailen tot ik de persoon bereikte die eigenaar was van het probleem. Ik bouwde ook de automatisering erachter, met ICP-gedreven prospectie en het opstellen en opvolgen van e-mails, gekoppeld aan het CRM. PointCaré wil OnTarget tegen 2028 internationaal op de markt brengen. Die engine wil ik graag stap voor stap mee opbouwen, vanaf nu.",s:["Scribewave"]},
+  {i:"eye",tag:"Uitlegbare AI",h:"AI uitleggen zodat ze vertrouwen verdient",p:"Ik deed presales bij AE en demo's bij Scribewave. In beide gevallen moest de koper eerst de technologie vertrouwen.",d:"Bij AE leidde ik de opzet van een nieuw aanbod rond data- & AI-strategie, pitchte ik het bij prospecten en interne stakeholders en stuurde ik de boodschap bij op basis van hun reacties. Het wordt nu verkocht in meerdere opdrachten. Ik sprak in de podcast van AE over Responsible AI en werk in omgevingen waar compliance voorop staat, zoals AG Insurance. OnTarget toont bij elke aanbeveling de redenering in gewone taal. Aan artsen en ziekenhuisdirecties uitleggen waarom dat ertoe doet, dat verhaal zou ik graag vertellen. MDR is nieuw voor mij en iets wat ik nog moet leren.",s:["AE","AE-podcast","AG Insurance"]},
+  {i:"users",tag:"Stakeholders in het ziekenhuis",h:"De weg vinden naar de juiste mensen",p:"In een ziekenhuis zijn de arts die een tool wil, het IT-team dat ze aansluit en de directie die betaalt verschillende mensen.",d:"Bij Scribewave leerde ik de persoon te vinden die eigenaar is van het probleem en een demo in zijn agenda te krijgen. Bij AE werk ik tussen business- en IT-teams: ik vertaal noden naar duidelijke requirements en beheer de stakeholders aan beide kanten. In mijn master aan de KU Leuven leer ik hoe ziekenhuizen georganiseerd en gefinancierd worden. Aan de zorgsector verkocht ik nog niet, en dat wil ik graag op het terrein leren, naast jullie team.",s:["Scribewave","AE","KU Leuven"]},
+  {i:"pulse",tag:"Data & technologie",h:"Thuis in data en bij de mensen die erop bouwen",p:"Mijn achtergrond is data. Ik kan jullie engineers volgen en vertalen voor het IT-team van een ziekenhuis.",d:"Ik studeerde met een major Data Science aan de KU Leuven, deed een master Business Analytics & AI aan Vlerick en heb drie jaar data- & AI-consulting achter de rug, met onder meer assessments van datagovernance en een dataplatform voor Hospital Logistics. Zo begrijp ik OnTarget goed genoeg om het uit te leggen, en breng ik de juiste technische vragen terug naar jullie team.",s:["KU Leuven","Vlerick","Hospital Logistics"]},
+  {i:"loop",tag:"Pilots & success",h:"Van een eerste pilot naar dagelijks gebruik",p:"Een pilot telt pas als het team de tool ook tijdens een drukke shift blijft gebruiken. Ik sta graag dicht bij de klant terwijl dat gebeurt.",d:"Bij Scribewave deed ik check-ins bij klanten en volgde ik hun tevredenheid op. In mijn klantenopdrachten hecht ik veel belang aan een persoonlijke band, want dat zorgt voor openheid en vertrouwen. In een ziekenhuis betekent dat de eerste weken dicht bij de artsen en verpleegkundigen staan, vroeg zien wanneer iets niet in hun werkwijze past, en ervoor zorgen dat wie de pilot startte kan tonen wat hij opleverde.",s:["Scribewave","AE"]},
+  {i:"msg",tag:"Feedbacklus",h:"Wat artsen zeggen terugbrengen naar het team",p:"Ik sparde geregeld met de founder van Scribewave over hoe de markt reageerde en wat dat voor ons betekende.",d:"We bespraken welke boodschappen werkten en waar nieuwe opportuniteiten opdoken. Ik leerde het operationele werk afwerken en toch tijd maken om de go-to-market-engine te verbeteren. PointCaré begon bij een anesthesist die het probleem zelf in het operatiekwartier zag. Die nabijheid tot artsen bewaren terwijl jullie groeien, daar wil ik graag aan meewerken.",s:["Scribewave"]}
+ ]},
+ statsh:"In cijfers",
+ stats:[["6","maanden go-to-market geleid bij een AI-startup in transcriptie"],["3+","jaar data- & AI-consulting bij AE"],["60","mensen in de Data & AI-hive van AE, die ik mee aanstuur"]],
+ exp:{eye:"Ervaring", h:"Waar ik het <em>leerde</em>.", lead:"Kies een hoofdstuk.",
+  tabs:[
+  {t:"Scribewave",h:"Scribewave",role:"Go-to-Market Lead (freelance) · dec 2025 tot mei 2026",intro:"Belgische AI-startup in transcriptie. Zes maanden go-to-market geleid, naast mijn job bij AE.",items:[
+   ["Een AI-first GTM-engine gebouwd","ICP-gedreven prospectie geautomatiseerd, e-mails opstellen en opvolgen, en de communicatieflow geïntegreerd met ons CRM-systeem."],
+   ["Presentaties en demo's","Het product gepresenteerd en gedemonstreerd aan individuele prospecten en aan groepen prospecten."],
+   ["Cold outreach tot bij de juiste stakeholder","Bedrijven benaderd met cold e-mails en cold calls om de persoon te bereiken die binnen de organisatie eigenaar was van het probleem."],
+   ["Opvolging van klanten","Demo's opgezet, herinneringen gestuurd en bij klanten gepolst hoe tevreden ze waren."],
+   ["Strategisch sparren met de founder","Geregelde sessies over hoe de markt op bepaalde boodschappen reageerde, wat dat kon betekenen voor Scribewave en waar opportuniteiten lagen."],
+   ["Wat het met mij deed","Ik vond deze agile en hands-on manier van werken heel interessant en ze gaf me energie. Het is de voornaamste reden waarom ik contact opneem met een jong bedrijf als PointCaré."]]},
+  {t:"AE · presales & klanten",h:"AE",role:"Consultant Data & AI · sep 2023 tot heden",intro:"Belgisch adviesbureau in data & AI. Strategie- en analyserollen bij klanten, met een groeiend aandeel presales en klantencontact.",items:[
+   ["Een nieuw klantenaanbod, van idee tot verkocht","De opzet geleid van het aanbod rond data- & AI-strategie van AE. Ik pitchte het bij prospecten en interne stakeholders om de boodschap te testen en bij te sturen. Het wordt nu met succes verkocht in meerdere opdrachten."],
+   ["Roundtable voor 20 prioritaire prospecten","Mee een roundtable georganiseerd over het ontwikkelen en uitvoeren van een AI-strategie binnen een organisatie."],
+   ["Bedrijfspodcast over Responsible AI","Deelgenomen aan de podcast van AE, over het thema Responsible AI."],
+   ["Een persoonlijke band met klanten","In elke opdracht hecht ik veel belang aan een persoonlijke band met de klant. Dat zorgt voor openheid en geloofwaardigheid."],
+   ["Klantenopdrachten","AI-analist, AI-strateeg, assessor datagovernance en procesanalist voor klanten als AG Insurance, INEOS, Jan De Nul, D'Ieteren, COPRO en Hospital Logistics."]]},
+  {t:"AE · hive-management",h:"AE Data & AI-hive",role:"Learning & Development en Bench Manager · managementteam · sep 2025 tot heden",intro:"Meer dan een jaar actief in het management van een branch van 60 mensen, waar ik kennisinnovatie coördineer en de benchcapaciteit beheer.",items:[
+   ["Werken over strategische niveaus heen","Strategische richting van het hoger management opnemen en vertalen naar mijn eigen team."],
+   ["De menselijke impact inschatten","Evalueren wat een nieuw initiatief of een strategische beslissing betekent voor de betrokken mensen, en de communicatie daarop afstemmen."],
+   ["Duidelijke verwachtingen, geregelde feedback","Verwachtingen communiceren naar peers, en op vaste momenten feedback geven en krijgen."],
+   ["Inspringen","Flexibel zijn en bijspringen wanneer collega's hulp nodig hebben."]]},
+  {t:"AFC",h:"Academics For Companies",role:"Bestuurslid, Technology Manager, Quality Supervisor · 2020 tot 2025",intro:"Een door studenten geleide organisatie met een omzet van zes cijfers, die de academische wereld en bedrijven verbindt.",items:[
+   ["Raad van bestuur","Drie jaar in het bestuur van de organisatie."],
+   ["Technologieteam","Het technologieteam geleid: data, GDPR en procesoptimalisatie."],
+   ["Kwaliteitssysteem","Een kwaliteitssysteem op basis van ISO ingevoerd."]]}
+ ]},
+ ai:{eye:"In de praktijk", h:"Mijn eigen werk draait <em>op AI</em>.", lead:"Persoonlijke projecten die ik bouw om mijn eigen problemen op te lossen. Ik ben pragmatisch en grijp eerst naar AI, en dat zie je in deze projecten.",
+  live:"Gebouwd", wip:"In opbouw", more:"Meer", less:"Minder",
+  cards:[
+  {h:"App voor mijn appartementenzoektocht",p:"Scrapet drie keer per dag vastgoedwebsites en stuurt me meldingen via e-mail.",d:"Ik bouwde ze voor mijn eigen zoektocht, zodat ik de websites niet meer zelf moet nakijken.",w:0},
+  {h:"Dummy datawarehouse voor een ziekenhuis",p:"Een oefen-datawarehouse voor een ziekenhuis om zorgterminologie te leren en tegelijk technisch te groeien.",d:"Door de data te modelleren leer ik hoe een ziekenhuis zijn patiënten, opnames en zorgactiviteiten beschrijft.",w:1},
+  {h:"Meetingbrain",p:"Consolideert en verbetert de context uit al mijn meetingnotities.",d:"Meetings worden getranscribeerd, opgeschoond en opgeslagen in een doorzoekbare kennisbank. Beslissingen en actiepunten blijven weken later terug te vinden.",w:0},
+  {h:"Productiviteitshub",p:"Verzamelt acties uit mijn meetingnotities en andere bronnen op één kanbanbord en pikt er zelf een deel van op.",d:"De hub haalt acties op, consolideert ze en begint aan wat automatisch kan, zoals presentaties maken of berichten opstellen.",w:0}
+ ]},
+ hc:{eye:"Zorg", h:"Dichter <em>bij de zorg</em>.", lead:"De zorg boeit me al jaren, maar ik wilde eerst sectoronafhankelijke vaardigheden opbouwen. Verkopen aan de zorgsector is nieuw voor mij, dus leer ik de sector nu op verschillende manieren kennen.",
+  why:[["M","Master in zorgmanagement","Master Management en Beleid in de Gezondheidszorg aan de KU Leuven, gestart in 2026 naast mijn job. Ik wil begrijpen hoe de zorg georganiseerd, gefinancierd en bestuurd wordt."],
+   ["A","Een arts in huis","Mijn partner is arts. Onze gesprekken over de operationele realiteit in de zorg hebben deze koerswijziging in gang gezet."],
+   ["H","Hospital Logistics","Mijn eerste opdracht in een zorgcontext: een nieuw dataplatform en een rapporteringsomgeving voor een zorglogistieke dienstverlener."]],
+  neth:"Waar je me tegenkomt",
+  net:[["star","Vlerick Alumni Clubs","Momenteel in gesprek om in de stuurgroep van de Vlerick Healthcare Club te zetelen."],["pin","Wintercircus-events","Tech- en startup-events in Gent, in het gebouw waar jullie werken."],["pulse","Bits in Bio","Community voor mensen die software bouwen in biotech."]]},
+ how:{eye:"Hoe ik werk", h:"Hoe het is om <em>met mij</em> te werken.", lead:"Kies een eigenschap.",
+  chips:[
+   ["Kritische blik","Ik stel boodschappen, cijfers en mijn eigen aannames in vraag. De sparringsessies met de founder van Scribewave waren daar een goede oefening voor."],
+   ["Ownership","Bij Scribewave nam ik de go-to-market van begin tot eind op: de calls, de demo's, de opvolging en de automatisering erachter."],
+   ["Pragmatisch","Ik begin met het eenvoudigste dat werkt en verbeter het zodra mensen het gebruiken."],
+   ["Dicht bij mensen","In mijn klantenopdrachten hecht ik veel belang aan een persoonlijke band met de klant, want dat zorgt voor openheid en geloofwaardigheid. Daarom spreekt customer success me ook zo aan."],
+   ["Teamspeler","Ik werk het best in een team. Als een collega hulp nodig heeft, spring ik bij."],
+   ["Positieve mindset","Bij cold outreach blijven veel mails en telefoontjes onbeantwoord. Ik blijf positief en ga door."],
+   ["Sterke communicatie","Ik organiseerde mee een roundtable, sprak in een podcast, gaf demo's aan groepen prospecten en pitchte voor het management. Ik stem de boodschap af op wie er in de kamer zit."],
+   ["Kan tegen directe feedback","Ik krijg graag directe feedback en ik doe er iets mee. In mijn managementrol geef en krijg ik op vaste momenten feedback."]]},
+ edu:{eye:"Opleiding & talen", h:"Achtergrond.",
+  items:[["2026 tot 2028 · lopend","Master Management en Beleid in de Gezondheidszorg","KU Leuven, naast mijn job."],["2022 tot 2023","Master Business Analytics & AI","Vlerick Business School."],["2017 tot 2022","Master & Bachelor Handelsingenieur","KU Leuven. Major Data Science, minor Mensen & Organisaties."]],
+  langs:[["Nederlands","moedertaal"],["Engels","vlot"],["Frans","basis, ik werk er actief aan"]]},
+ con:{h1:"Neem <em>contact</em> op", p:"Ik weet dat er geen vacature openstaat. Toch ga ik graag een kort gesprek aan over waar ik PointCaré kan helpen groeien.", h:"Laten we een <em>gesprek</em> starten", lead:"Een gesprek van 30 minuten is genoeg om te zien of er een match is.", loc:"Locatie", locv:"Brussel, België", mail:"E-mail", phone:"Telefoon", li:"LinkedIn", role:"Go-to-Market · Customer Success", pp:"Ik kom graag langs in het Wintercircus voor een koffie.", send:"Stuur een bericht"},
+ f:{menu:"Menu",contact:"Contact",aboutp:"Een spontane sollicitatie voor een go-to-market- of customer-successrol bij PointCaré.",foot:"december 2026 · Een persoonlijke sollicitatiepagina, niet verbonden aan PointCaré. Gemaakt door een mens, versterkt met AI."}
+}};
+
+var IDS=["fit","experience","practice","healthcare","how","contact"];
+var S={lang:"en",fit:{},ai:{},tab:0,chip:0,print:false};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function det(h){return '<div class="detail"><div>'+h+'</div></div>'}
+var ECG='<svg class="ecg" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h40l6-8 6 8h20l5 4 6-28 7 44 5-20h30l8-6 8 6h40l5 4 6-28 7 44 5-20h30l8-6 8 6h29"/></svg>';
+
+function render(){
+ var c=C[S.lang];
+ document.documentElement.lang=S.lang; document.title=c.title;
+ document.getElementById("links").innerHTML=c.nav.map(function(n,i){return '<a href="#'+IDS[i]+'"'+(i===5?' class="on"':'')+'>'+esc(n)+'</a>'}).join("");
+ [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",b.dataset.l===S.lang)});
+ var m=c.mon, h='';
+ // hero
+ h+='<div class="hero" id="top"><div class="wrap hgrid"><div><p class="wink">'+esc(c.wink)+' <a href="https://pointcare.be/" target="_blank" rel="noopener">pointcare.be</a> 😉</p><div class="kick">'+esc(c.kick)+'</div><h1>'+c.h1+'</h1><div class="tag">'+c.tag+'</div><p class="sub">'+esc(c.sub)+'</p><div class="cta"><a class="btn gr" href="#contact">'+esc(c.cta)+'</a><a class="btn ol" href="#fit">'+esc(c.cta2)+'</a></div></div>';
+ h+='<div class="mon"><div class="mh"><span>'+esc(m.h)+'</span><span class="live"><i></i>'+esc(m.live)+'</span></div><div class="who"><img src="'+PHOTO+'" alt="Alexandre Montrieux"><div><b>Alexandre Montrieux</b><span>'+esc(m.role)+'</span></div></div>'+ECG+'<div class="vit">'+m.vit.map(function(v){return '<div><b>'+esc(v[0]).replace("+","<em>+</em>")+'</b><span>'+esc(v[1])+'</span></div>'}).join("")+'</div><div class="rec"><small>'+esc(m.rech)+'</small><div class="rt"><b>'+esc(m.rec)+'</b><a class="ok" href="#contact">'+esc(m.ok)+'</a></div><ul>'+m.why.map(function(w){return '<li>'+esc(w)+'</li>'}).join("")+'</ul></div></div>';
+ h+='</div></div>';
+ h+='<div class="trust">'+c.trust.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div><div class="strip">'+esc(c.strip)+'</div>';
+ // fit
+ h+='<section id="fit"><div class="wrap"><div class="center"><div class="eyebrow">'+esc(c.fit.eye)+'</div><h2>'+c.fit.h+'</h2><p class="lead">'+esc(c.fit.lead)+'</p></div><div class="grid">'+c.fit.cards.map(function(k,i){var o=S.print||!!S.fit[i];return '<div class="feat'+(o?' open':'')+'"><div class="fi">'+ic(k.i)+'</div><div class="t">'+esc(k.tag)+'</div><h3>'+esc(k.h)+'</h3><p>'+esc(k.p)+'</p>'+det('<p>'+esc(k.d)+'</p><div class="src">'+k.s.map(function(s){return '<span>'+esc(s)+'</span>'}).join("")+'</div>')+'<button class="tog" data-fit="'+i+'" aria-expanded="'+o+'">'+(o?'− '+esc(c.fit.hide):'+ '+esc(c.fit.show))+'</button></div>'}).join("")+'</div><p class="hint">'+esc(c.fit.hint)+'</p></div></section>';
+ // stats
+ h+='<div class="band"><div class="wrap"><div class="eyebrow">'+esc(c.statsh)+'</div><div class="row">'+c.stats.map(function(s){return '<div><b>'+esc(s[0]).replace("+","<em>+</em>")+'</b><span>'+esc(s[1])+'</span></div>'}).join("")+'</div></div></div>';
+ // experience
+ h+='<section id="experience"><div class="wrap center"><div class="eyebrow">'+esc(c.exp.eye)+'</div><h2>'+c.exp.h+'</h2><p class="lead">'+esc(c.exp.lead)+'</p><div class="seg" role="tablist">'+c.exp.tabs.map(function(k,i){return '<button role="tab" data-tab="'+i+'" aria-selected="'+(S.tab===i)+'">'+esc(k.t)+'</button>'}).join("")+'</div>'+(S.print?c.exp.tabs:[c.exp.tabs[S.tab]]).map(function(t){return '<div class="gwin"><div class="gbody"><div class="gside"><h3>'+esc(t.h)+'</h3><div class="rm">'+esc(t.role)+'</div><p>'+esc(t.intro)+'</p></div><div class="glist">'+t.items.map(function(r){return '<div class="gi"><span class="ck">✓</span><div><h4>'+esc(r[0])+'</h4><p>'+esc(r[1])+'</p></div></div>'}).join("")+'</div></div></div>'}).join("")+'</div></section>';
+ // practice
+ h+='<section id="practice" style="padding-top:10px"><div class="wrap"><div class="eyebrow">'+esc(c.ai.eye)+'</div><h2>'+c.ai.h+'</h2><p class="lead">'+esc(c.ai.lead)+'</p><div class="ai">'+c.ai.cards.map(function(k,i){var o=S.print||!!S.ai[i];return '<div class="aic'+(o?' open':'')+'"><span class="badge'+(k.w?' o':'')+'">'+esc(k.w?c.ai.wip:c.ai.live)+'</span><h3>'+esc(k.h)+'</h3><p>'+esc(k.p)+'</p>'+det('<p>'+esc(k.d)+'</p>')+'<button class="tog" data-ai="'+i+'" aria-expanded="'+o+'">'+(o?'− '+esc(c.ai.less):'+ '+esc(c.ai.more))+'</button></div>'}).join("")+'</div></div></section>';
+ // healthcare
+ h+='<section id="healthcare" style="padding-top:20px"><div class="wrap"><div class="eyebrow">'+esc(c.hc.eye)+'</div><h2>'+c.hc.h+'</h2><p class="lead">'+esc(c.hc.lead)+'</p><div class="spec">'+c.hc.why.map(function(r){return '<div class="sp"><div class="ill">'+esc(r[0])+'</div><div class="in"><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p></div></div>'}).join("")+'</div><div class="sub2">'+esc(c.hc.neth)+'</div><div class="net">'+c.hc.net.map(function(r){return '<div><span class="ic">'+ic(r[0])+'</span><span><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></span></div>'}).join("")+'</div></div></section>';
+ // how
+ var ch=c.how.chips[S.chip];
+ h+='<section id="how" style="padding-top:20px"><div class="wrap"><div class="eyebrow">'+esc(c.how.eye)+'</div><h2>'+c.how.h+'</h2><p class="lead">'+esc(c.how.lead)+'</p><div class="chips">'+c.how.chips.map(function(k,i){return '<button data-chip="'+i+'" aria-pressed="'+(S.chip===i)+'">'+esc(k[0])+'</button>'}).join("")+'</div><div class="quote" aria-live="polite"><small>'+esc(ch[0])+'</small>'+esc(ch[1])+'</div><div class="allhow">'+c.how.chips.map(function(k){return '<p><b>'+esc(k[0])+'.</b> '+esc(k[1])+'</p>'}).join("")+'</div></div></section>';
+ // edu
+ h+='<section id="background" style="padding-top:20px"><div class="wrap"><div class="eyebrow">'+esc(c.edu.eye)+'</div><h2>'+esc(c.edu.h)+'</h2><div class="edu">'+c.edu.items.map(function(r){return '<div class="educ"><div class="yr">'+esc(r[0])+'</div><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p></div>'}).join("")+'</div><div class="langs">'+c.edu.langs.map(function(r){return '<span>'+esc(r[0])+' <em>· '+esc(r[1])+'</em></span>'}).join("")+'</div></div></section>';
+ // contact
+ var k=c.con;
+ h+='<div id="contact"><div class="chero"><div class="wrap"><h2>'+k.h1+'</h2><p>'+esc(k.p)+'</p></div></div><div class="wrap cbody"><div><h3>'+k.h+'</h3><p class="lead">'+esc(k.lead)+'</p>';
+ h+='<div class="crow"><span class="ic">'+ic("pin")+'</span><div><b>'+esc(k.loc)+'</b><span>'+esc(k.locv)+'</span></div></div>';
+ h+='<div class="crow"><span class="ic">'+ic("mail")+'</span><div><b>'+esc(k.mail)+'</b><a href="mailto:'+MAIL+'">'+MAIL+'</a></div></div>';
+ h+='<div class="crow"><span class="ic">'+ic("phone")+'</span><div><b>'+esc(k.phone)+'</b><a href="tel:'+TEL.replace(/ /g,"")+'">'+TEL+'</a></div></div>';
+ h+='<div class="crow"><span class="ic">'+ic("li")+'</span><div><b>'+esc(k.li)+'</b><a href="'+LI+'" target="_blank" rel="noopener">linkedin.com/in/alexandre-montrieux</a></div></div>';
+ h+='</div><div><div class="pcard"><img src="'+PHOTO+'" alt="Alexandre Montrieux"><div><b>Alexandre Montrieux</b><div class="r">'+esc(k.role)+'</div><p>'+esc(k.pp)+'</p><a class="btn" href="mailto:'+MAIL+'">'+ic("send")+esc(k.send)+'</a></div></div></div></div></div>';
+ document.getElementById("app").innerHTML=h;
+ document.getElementById("footer").innerHTML='<div class="wrap"><div class="fgrid"><div><a class="brand" href="#top"><span class="am">AM</span><span class="bw"><span>alexandre</span><span>montrieux</span></span></a><p style="margin:0;max-width:42ch">'+esc(c.f.aboutp)+'</p><p style="margin:10px 0 0">'+esc(k.locv)+'</p></div><div><h5>'+esc(c.f.menu)+'</h5><ul>'+c.nav.map(function(n,i){return '<li><a href="#'+IDS[i]+'">'+esc(n)+'</a></li>'}).join("")+'</ul></div><div><h5>'+esc(c.f.contact)+'</h5><ul><li><a href="mailto:'+MAIL+'">'+MAIL+'</a></li><li><a href="tel:'+TEL.replace(/ /g,"")+'">'+TEL+'</a></li><li><a href="'+LI+'" target="_blank" rel="noopener">LinkedIn</a></li></ul></div></div><div class="fnote"><span>'+esc(c.f.foot)+'</span><span>© 2026 Alexandre Montrieux</span></div></div>';
+}
+
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");
+ if(!b)return;
+ var d=b.dataset, y=window.scrollY;
+ if(d.l){S.lang=d.l; try{localStorage.setItem("cv-lang-pointcare",d.l)}catch(_){}; try{history.replaceState(null,"","?lang="+d.l+location.hash)}catch(_){}}
+ else if(d.fit!==undefined){S.fit[d.fit]=!S.fit[d.fit]}
+ else if(d.ai!==undefined){S.ai[d.ai]=!S.ai[d.ai]}
+ else if(d.tab!==undefined){S.tab=+d.tab}
+ else if(d.chip!==undefined){S.chip=+d.chip}
+ else return;
+ render(); window.scrollTo(0,y);
+});
+window.addEventListener("scroll",function(){document.getElementById("nav").classList.toggle("sc",window.scrollY>40)},{passive:true});
+window.addEventListener("beforeprint",function(){S.print=true;render()});
+window.addEventListener("afterprint",function(){S.print=false;render()});
+(function(){
+ var l=null; try{l=new URLSearchParams(location.search).get("lang")}catch(_){}
+ if(!C[l]){try{l=localStorage.getItem("cv-lang-pointcare")}catch(_){}}
+ S.lang=C[l]?l:"en"; render();
+})();
+</script>
+</body>
+</html>
